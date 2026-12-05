@@ -8,9 +8,10 @@ import {
   Compass,
   Mountain,
   Camera,
-  CloudSun,
   ShieldCheck,
   MapPinned,
+  Route,
+  CloudSun as WeatherIcon,
 } from "lucide-react";
 
 const highlights = [
@@ -34,7 +35,7 @@ const highlights = [
   },
   {
     href: "/weather",
-    icon: CloudSun,
+    icon: WeatherIcon,
     title: "Check the weather",
     description: "Review the latest available mountain weather information before planning your visit.",
   },
@@ -113,10 +114,34 @@ export default function Home() {
 
       <MountainFilm videoUrl={filmUrl} posterUrl={filmPosterUrl} />
 
+      <section className="home-section visitor-journey-section" aria-labelledby="visitor-journey-title">
+        <div className="section-eyebrow">A simple plan for your visit</div>
+        <h2 id="visitor-journey-title" className="section-heading">From first look to mountain trail.</h2>
+        <p className="section-intro">Follow these four steps to get familiar with Narangala, prepare for the route and make a safer plan before you travel.</p>
+        <div className="visitor-journey-grid">
+          <Link href="/about" className="journey-step">
+            <span className="journey-step-number">01</span><span className="journey-step-icon"><Compass size={20} /></span>
+            <span className="journey-step-title">Discover</span><span className="journey-step-copy">Get to know the mountain, its landscape and local stories.</span><span className="journey-step-link">Meet Narangala <ArrowUpRight size={15} /></span>
+          </Link>
+          <Link href="/trail" className="journey-step">
+            <span className="journey-step-number">02</span><span className="journey-step-icon"><Route size={20} /></span>
+            <span className="journey-step-title">Plan your route</span><span className="journey-step-copy">Review trail details, waypoints and what to prepare.</span><span className="journey-step-link">Read the trail guide <ArrowUpRight size={15} /></span>
+          </Link>
+          <Link href="/weather" className="journey-step">
+            <span className="journey-step-number">03</span><span className="journey-step-icon"><WeatherIcon size={20} /></span>
+            <span className="journey-step-title">Check conditions</span><span className="journey-step-copy">Look at the mountain forecast before setting out.</span><span className="journey-step-link">Check the weather <ArrowUpRight size={15} /></span>
+          </Link>
+          <Link href="/emergency" className="journey-step">
+            <span className="journey-step-number">04</span><span className="journey-step-icon"><ShieldCheck size={20} /></span>
+            <span className="journey-step-title">Stay prepared</span><span className="journey-step-copy">Keep safety guidance and emergency information close.</span><span className="journey-step-link">Review safety advice <ArrowUpRight size={15} /></span>
+          </Link>
+        </div>
+      </section>
+
       <section className="home-section" style={{ paddingTop: 20 }}>
-        <div className="section-eyebrow">Your visit starts here</div>
-        <h2 className="section-heading">Everything you need to explore with confidence.</h2>
-        <p className="section-intro">A practical starting point for discovering Narangala. Browse the essential information before you travel.</p>
+        <div className="section-eyebrow">Explore more</div>
+        <h2 className="section-heading">More ways to explore Narangala.</h2>
+        <p className="section-intro">Browse photographs, visitor answers and stories from the mountain and the surrounding Uva highlands.</p>
         <div className="feature-grid">
           {highlights.map(({ href, icon: Icon, title, description }) => (
             <Link href={href} className="feature-card" key={href}>
