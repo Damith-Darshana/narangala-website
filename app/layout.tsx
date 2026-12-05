@@ -6,7 +6,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { auth, signOut } from "@/lib/auth";
 import { MobileNav } from "@/components/mobile-nav";
-import { Breadcrumbs } from "@/components/breadcrumbs";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -19,6 +18,8 @@ const NAV_LINKS = [
   { href: "/faq", label: "FAQ" },
   { href: "/emergency", label: "Safety" },
   { href: "/blog", label: "Stories" },
+  { href: "/visit", label: "Getting here" },
+  { href: "/feedback", label: "Feedback" },
 ];
 
 export const metadata: Metadata = {
@@ -109,7 +110,7 @@ export default async function RootLayout({
             />
           </div>
         </header>
-        <main className="site-main"><Breadcrumbs />{children}</main>
+        <main className="site-main">{children}</main>
         <footer className="site-footer">
           <div className="site-footer-inner">
             <div>
@@ -120,7 +121,7 @@ export default async function RootLayout({
               <p>A visitor’s guide to discovering Narangala Mountain in Uva Province, Sri Lanka. Plan thoughtfully, respect the mountain and leave no trace.</p>
             </div>
             <nav className="site-footer-links" aria-label="Footer navigation">
-              {NAV_LINKS.slice(0, 6).map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
+              {NAV_LINKS.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
             </nav>
           </div>
         </footer>
