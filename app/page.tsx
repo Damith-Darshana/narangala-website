@@ -79,8 +79,7 @@ export default function Home() {
           <div className="hero-kicker"><span /> Uva Province · Sri Lanka</div>
           <h1 id="hero-title" className="hero-title">Find your way<br />to <em>Narangala.</em></h1>
           <p className="hero-description">
-            A mountain of golden grasslands, open skies and unforgettable views.
-            Discover the trail and plan your visit to one of Uva’s striking highland landscapes.
+            Golden grasslands, endless skies, and 360° views above the clouds. Discover the trail and plan your climb up Uva’s 2nd Highest iconic tabletop peak.
           </p>
           <div className="hero-actions">
             <Link href="/trail" className="button-primary">Explore the trail <ArrowRight size={17} /></Link>
